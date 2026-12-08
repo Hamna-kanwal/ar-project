@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
       r('/boiler-repairs', '/Services/boiler-breakdown'),
       r('/boiler-services', '/Services/boiler'),
       r('/boilers', '/Services/boiler'),
+      r('/harrow/boiler-service', '/harrow/boiler-services'),
 
       // Heating
       r('/heating-installation', '/Services/heating-installation'),
@@ -32,7 +33,7 @@ const nextConfig: NextConfig = {
       r('/hive-thermostat-installation', '/Services/hive'),
 
       // Megaflo / landlord
-      r('/services/megaflo','/Services/megaflo'),
+      r('/services/megaflo', '/Services/megaflo'),
       r('/megaflo-unvented-cylinder-installation', '/Services/megaflo'),
       r('/services/landlord-certificate', '/Services/landlord'),
 

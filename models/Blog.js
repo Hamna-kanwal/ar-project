@@ -10,6 +10,7 @@ const BlogSchema = new mongoose.Schema(
     pagetitle: { type: String, default: null },     // SEO Meta title
     pageDescription: { type: String, default: null },// SEO Meta description
     keywords: { type: String, default: null },     // SEO Keywords
+    seo: { type: mongoose.Schema.Types.Mixed, default: {} },
     published: { type: Boolean, default: true },
   },
   { timestamps: true }

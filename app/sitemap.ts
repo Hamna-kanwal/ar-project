@@ -33,6 +33,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { route: '/Services/washing-machine', priority: 0.5 },
     { route: '/Services/gas-cooker', priority: 0.5 },
     { route: '/Services/megaflo', priority: 0.5 },
+    { route: '/Services/megaflo', priority: 0.5 },
+    { route: '/landlord-certificate', priority: 0.7 },
+    { route: '/harrow/boiler-repair', priority: 0.7 },
+    { route: '/harrow/boiler-services', priority: 0.7 },
+    { route: '/harrow/plumber', priority: 0.7 },
   ].map(({ route, priority }) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

@@ -33,7 +33,6 @@ const nextConfig: NextConfig = {
       r('/hive-thermostat-installation', '/Services/hive'),
 
       // Megaflo / landlord
-      r('/services/megaflo', '/Services/megaflo'),
       r('/megaflo-unvented-cylinder-installation', '/Services/megaflo'),
       r('/services/landlord-certificate', '/Services/landlord'),
 
@@ -60,6 +59,16 @@ const nextConfig: NextConfig = {
       r('/index.html', '/'),
       r('/sitemap.html', '/'),
     ];
+  },
+  async rewrites() {
+    return {
+      afterFiles: [
+        {
+          source: '/services/megaflo',
+          destination: '/Services/megaflo',
+        },
+      ],
+    };
   },
 };
 

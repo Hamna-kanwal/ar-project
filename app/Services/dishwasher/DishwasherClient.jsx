@@ -481,6 +481,26 @@ export default function DishwasherClient({ content }) {
         </div>
       </section>
 
+      <section className="py-16 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="rounded-3xl bg-sky-50 border border-sky-100 p-8 md:p-12 text-center">
+            <Eyebrow>Related guide</Eyebrow>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#03304b] mb-4">
+              Planning a dishwasher installation?
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Find out what affects the cost of having a dishwasher installed.
+            </p>
+            <Link
+              href="/blogs/dishwasher-installation-cost"
+              className="inline-flex items-center gap-2 font-bold text-orange-500 hover:text-orange-600"
+            >
+              Dishwasher installation cost <IconArrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ============ BOOKING FORM ============ */}
       <section className="relative py-24 px-6 overflow-hidden bg-gradient-to-br from-[#021f33] via-[#02466f] to-[#027cc1]">
         <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-orange-500/20 blur-3xl" />

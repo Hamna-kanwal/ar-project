@@ -569,6 +569,14 @@ function FormattedTitle({ title }) {
 
 export default function BlogDetailClient({ blog }) {
   const contentRef = useRef(null);
+  const lastUpdated = blog.updatedAt
+    ? new Date(blog.updatedAt).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : null;
 
   useEffect(() => {
     const cleanContent = enhanceBlogContent(
@@ -602,6 +610,12 @@ export default function BlogDetailClient({ blog }) {
           <FormattedTitle title={blog.title} />
 
           <div className="w-20 h-1.5 bg-[#027cc1] mx-auto rounded-full"></div>
+          {lastUpdated && (
+            <p className="mt-4 text-sm text-gray-500">
+              Last updated:{" "}
+              <time dateTime={blog.updatedAt}>{lastUpdated}</time>
+            </p>
+          )}
         </header>
 
         {/* Featured Image */}

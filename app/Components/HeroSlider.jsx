@@ -54,9 +54,15 @@ export default function HeroSlider({ content }) {
           {slides.map((slide, index) => (
             <div key={index} className="flex-[0_0_100%] min-w-0 px-4 md:px-12 flex justify-center xl:justify-start items-center min-h-[50vh]">
               <div className="w-full max-w-4xl bg-white/0 backdrop-blur-md border-2 border-[#027cc1] rounded-[2.5rem] p-8 md:p-10 text-center xl:text-left shadow-lg">
-                <h1 className=" text-xl md:text-5xl font-bold text-gray-900 leading-tight tracking-tight mb-4">
-                  {slide.title}
-                </h1>
+                {index === 0 ? (
+                  <h1 className=" text-xl md:text-5xl font-bold text-gray-900 leading-tight tracking-tight mb-4">
+                    {slide.title}
+                  </h1>
+                ) : (
+                  <h2 className=" text-xl md:text-5xl font-bold text-gray-900 leading-tight tracking-tight mb-4">
+                    {slide.title}
+                  </h2>
+                )}
                 <p className="text-gray-800 text-lg mb-4 max-w-xl mx-auto xl:mx-0 font-medium">
                   {slide.desc}
                 </p>

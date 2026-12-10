@@ -33,7 +33,29 @@ export async function PUT(req, { params }) {
     const { slug } = await params;
     const body = await req.json();
 
-    const updatedBlog = await Blog.findOneAndUpdate({ slug }, body, { new: true });
+    const currentBlog = await Blog.findOne({ slug }).select(
+      'title slug description excerpt image'
+    );
+
+    if (!currentBlog) {
+      return Response.json({ success: false, message: 'Blog not found' }, { status: 404 });
+    }
+
+    const contentFields = ['title', 'slug', 'description', 'excerpt', 'image'];
+    const contentChanged = contentFields.some(
+      (field) =>
+        Object.prototype.hasOwnProperty.call(body, field) &&
+        body[field] !== currentBlog[field]
+    );
+    const update = { ...body };
+    delete update.createdAt;
+    delete update.updatedAt;
+    if (contentChanged) update.updatedAt = new Date();
+
+    const updatedBlog = await Blog.findOneAndUpdate({ slug }, update, {
+      new: true,
+      timestamps: false,
+    });
 
     if (!updatedBlog) {
       return Response.json({ success: false, message: 'Blog not found' }, { status: 404 });

@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import BlogDetailClient from './BlogDetailClient';
 import { getPublicBlog } from '@/lib/blogs';
+import { toSafeJsonLd } from '@/lib/jsonld';
 
 const SITE_URL = 'https://www.arheatingservice.co.uk';
 
@@ -32,6 +33,8 @@ export async function generateMetadata({ params }) {
       description,
       url: canonical,
       type: 'article',
+      publishedTime: blog.createdAt || undefined,
+      modifiedTime: blog.updatedAt || undefined,
       images: [{ url: image }],
     },
     twitter: {
@@ -54,6 +57,8 @@ export default async function BlogDetailPage({ params }) {
       '@type': 'Article',
       headline: blog.pagetitle?.trim() || undefined,
       description: blog.pageDescription?.trim() || undefined,
+      datePublished: blog.createdAt || undefined,
+      dateModified: blog.updatedAt || undefined,
       image: `${SITE_URL}/api/blogs/${encodeURIComponent(slug)}/image`,
       mainEntityOfPage: {
         '@type': 'WebPage',
@@ -93,13 +98,21 @@ export default async function BlogDetailPage({ params }) {
     '@context': 'https://schema.org',
     '@graph': schemaGraph,
   };
+  const customSchemaJsonLd = toSafeJsonLd(blog.schemaJsonLd);
+  const articleJsonLd = toSafeJsonLd(JSON.stringify(jsonLd));
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: articleJsonLd }}
       />
+      {customSchemaJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: customSchemaJsonLd }}
+        />
+      )}
 
       <BlogDetailClient blog={blog} />
     </>

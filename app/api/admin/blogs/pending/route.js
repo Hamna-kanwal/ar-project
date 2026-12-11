@@ -37,7 +37,17 @@ export async function GET(req) {
 
     return {
       ...r,
-      kind: isNew ? "new" : r.proposed_body !== undefined && r.proposed_body !== null ? "body" : "seo",
+      kind: isNew
+        ? "new"
+        : r.new_value?.name !== undefined || r.proposed_title !== undefined
+          ? "title"
+        : r.new_value?.slug !== undefined || r.proposed_slug !== undefined
+          ? "slug"
+        : r.proposed_image !== undefined || r.new_value?.image !== undefined
+          ? "image"
+          : r.proposed_body !== undefined && r.proposed_body !== null
+            ? "body"
+            : "seo",
       blog_title: isNew ? r.new_post?.name : blog?.title || r.target_name || r.target,
       blog_path: slug ? `/blogs/${slug}` : "",
       current_version: currentVersion,

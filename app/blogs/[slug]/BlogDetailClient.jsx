@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 
 function cleanBlogContent(html) {
@@ -619,15 +618,13 @@ export default function BlogDetailClient({ blog }) {
         </header>
 
         {/* Featured Image */}
-        <div className="relative w-full h-[300px] sm:h-[400px] md:h-[450px] mb-12 rounded-3xl overflow-hidden shadow-2xl">
-          <Image
+        <div className="relative w-full mb-12 rounded-3xl overflow-hidden shadow-2xl bg-white">
+          <img
             src={`/api/blogs/${encodeURIComponent(blog.slug)}/image${blog.updatedAt ? `/${encodeURIComponent(blog.updatedAt)}` : ''}`}
             alt={blog.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 896px"
-            preload
+            className="block w-full h-auto max-h-none object-contain"
             fetchPriority="high"
-            className="object-cover"
+            decoding="async"
           />
         </div>
 

@@ -6,7 +6,7 @@ const BlogSchema = new mongoose.Schema(
     slug: { type: String, required: true, unique: true },
     description: { type: String, required: true }, // For the main rich text content
     excerpt: { type: String, required: true },     // Short summary text
-    image: { type: String, required: true },       // To store base64 string or URL
+    image: { type: String, default: "" },           // Optional featured image URL
     pagetitle: { type: String, default: null },     // SEO Meta title
     pageDescription: { type: String, default: null },// SEO Meta description
     keywords: { type: String, default: null },     // SEO Keywords

@@ -73,9 +73,13 @@ export const POST = bridge(async (request) => {
     return fail(400, bodyProblem);
   }
 
-  const imageProblem = validateImageUrl(w.image);
-  if (imageProblem) {
-    return fail(400, imageProblem);
+  let image = "";
+  if (w.image !== undefined) {
+    const imageProblem = validateImageUrl(w.image);
+    if (imageProblem) {
+      return fail(400, imageProblem);
+    }
+    image = w.image.trim();
   }
 
   const seoCheck = validateSeo(w.seoInput);
@@ -84,7 +88,6 @@ export const POST = bridge(async (request) => {
   }
 
   const name = w.name.trim();
-  const image = w.image.trim();
   const id = slugify(name);
 
   if (!id) {

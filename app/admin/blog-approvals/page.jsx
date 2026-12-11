@@ -535,6 +535,77 @@ export default function AdminBlogApprovals() {
                 </div>
               )}
 
+              {(item.kind === 'title' || item.kind === 'slug') && (
+                <div style={{ overflowX: 'auto', padding: '14px 16px' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', color: '#111111' }}>
+                    <tbody>
+                      {[
+                        {
+                          label: item.kind === 'title' ? 'Title' : 'URL Slug',
+                          before: item.old_title || item.old_value?.name || item.old_value?.slug,
+                          after: item.proposed_title || item.new_value?.name || item.new_value?.slug,
+                        },
+                      ].map((row) => (
+                        <tr key={row.label} style={{ borderTop: '1px solid #e1f0fa' }}>
+                          <td style={{ ...cellStyle, fontWeight: '600', width: '20%' }}>{row.label}</td>
+                          <td style={{ ...cellStyle, backgroundColor: '#fff5f5', width: '40%' }}>{row.before || <Empty />}</td>
+                          <td style={{ ...cellStyle, backgroundColor: '#f1faf3', width: '40%' }}>{row.after || <Empty />}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {/* COVER IMAGE EDIT: before and after side by side */}
+              {item.kind === 'image' && (
+                <div
+                  style={{
+                    padding: '14px 16px',
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                    gap: '14px',
+                  }}
+                >
+                  {[
+                    {
+                      label: 'Before (live)',
+                      url: item.old_image || item.old_value?.image,
+                      color: '#dc3545',
+                    },
+                    {
+                      label: 'After (proposed)',
+                      url: item.proposed_image || item.new_value?.image,
+                      color: '#28a745',
+                    },
+                  ].map((preview) => (
+                    <div key={preview.label}>
+                      <p style={{ margin: '0 0 8px', fontWeight: 'bold', fontSize: '13px', color: preview.color }}>
+                        {preview.label}
+                      </p>
+                      {preview.url ? (
+                        <a href={preview.url} target="_blank" rel="noopener noreferrer">
+                          <img
+                            src={preview.url}
+                            alt={`${preview.label} cover image`}
+                            style={{
+                              width: '100%',
+                              maxHeight: '220px',
+                              objectFit: 'contain',
+                              borderRadius: '8px',
+                              border: '1px solid #e1f0fa',
+                              background: '#fff',
+                            }}
+                          />
+                        </a>
+                      ) : (
+                        <Empty />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {/* TEXT EDIT: before and after side by side */}
               {item.kind === 'body' && (
                 <div

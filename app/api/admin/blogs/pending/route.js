@@ -22,7 +22,7 @@ export async function GET(req) {
   const slugs = [...new Set(rows.map((r) => (r.target === "new post" ? r.new_post?.id : r.target)).filter(Boolean))];
   const blogsCol = await getBlogsCollection();
   const blogs = slugs.length
-    ? await blogsCol.find({ slug: { $in: slugs } }, { projection: { image: 0 } }).toArray()
+    ? await blogsCol.find({ slug: { $in: slugs } }).toArray()
     : [];
   const bySlug = new Map(blogs.map((b) => [b.slug, b]));
 

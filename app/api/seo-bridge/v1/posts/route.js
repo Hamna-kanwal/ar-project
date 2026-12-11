@@ -28,10 +28,7 @@ export const GET = bridge(async (request) => {
   const blogsCol = await getBlogsCollection();
 
   const rows = await blogsCol
-    .find(
-      cursor ? { slug: { $gt: cursor } } : {},
-      { projection: { image: 0 } }
-    )
+    .find(cursor ? { slug: { $gt: cursor } } : {})
     .sort({ slug: 1 })
     .limit(limit + 1)
     .toArray();

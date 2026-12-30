@@ -8,6 +8,11 @@ const r = (source: string, destination: string) => ({
 });
 
 const nextConfig: NextConfig = {
+  // sharp ki libvips library ko deployment mein include karne ke liye
+  outputFileTracingIncludes: {
+    '/api/seo-bridge/v1/upload-image': ['./node_modules/@img/**/*'],
+  },
+
   async redirects() {
     return [
       // Boiler
@@ -60,6 +65,7 @@ const nextConfig: NextConfig = {
       r('/sitemap.html', '/'),
     ];
   },
+
   async rewrites() {
     return {
       afterFiles: [

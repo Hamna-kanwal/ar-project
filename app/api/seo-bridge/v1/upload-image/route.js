@@ -64,14 +64,17 @@ export async function POST(request) {
       uploadId = sanitizeFilename(filename);
     } else {
       let formData;
+      const raw = Buffer.from(await request.arrayBuffer());
       try {
-        formData = await request.formData();
+        formData = await new Response(raw, { headers: { "content-type": contentType } }).formData();
       } catch (error) {
         // Temporary log to find why the multipart body cannot be read
         console.error("formData failed:", {
           contentType,
           contentLength,
-          reason: error?.message,
+          received: raw.byteLength,
+          start: raw.subarray(0, 180).toString("latin1"),
+          end: raw.subarray(-60).toString("latin1"),
           cause: error?.cause?.message,
         });
         return NextResponse.json({ error: "Multipart image upload is incomplete or invalid" }, { status: 400 });

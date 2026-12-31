@@ -66,7 +66,14 @@ export async function POST(request) {
       let formData;
       try {
         formData = await request.formData();
-      } catch {
+      } catch (error) {
+        // Temporary log to find why the multipart body cannot be read
+        console.error("formData failed:", {
+          contentType,
+          contentLength,
+          reason: error?.message,
+          cause: error?.cause?.message,
+        });
         return NextResponse.json({ error: "Multipart image upload is incomplete or invalid" }, { status: 400 });
       }
       const file = formData.get("file");
